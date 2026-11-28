@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/business.css?v=3">
+<link rel="stylesheet" href="/business.css?v=4">
 </head>
 <body>
 
@@ -34,10 +34,7 @@
     <span class="tag">Business</span>
   </a>
   <nav class="b-nav" aria-label="Business sections">
-    <a href="/" class="on">Register</a>
-    <a href="/status.html">Status</a>
-    <a href="/admin.html">Admin</a>
-    <a href="https://airvane.space/" class="store">Store ↗</a>
+    <a href="https://airvane.space/" class="store">AirVane store ↗</a>
   </nav>
 </header>
 
@@ -174,15 +171,15 @@
     <div class="b-card pad-lg" id="resultCard" hidden>
       <div class="result ok" id="resultOk" hidden>
         <div class="r-ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h2>Application submitted</h2>
-        <p>Thanks! Your business application has been received and is now <b>pending approval</b>. Our team will review it shortly.</p>
+        <h2>Application received</h2>
+        <p>Thank you! Your business details have been submitted. Our team will review your application and get in touch. Please keep your reference ID for any correspondence.</p>
         <div class="ref-box">
           <span>Reference ID</span>
-          <b id="refOut">AVB-DEMO-000000</b>
+          <b id="refOut">AVB-XXXXXXXX</b>
         </div>
         <div class="form-actions" style="margin-top:22px">
-          <a class="btn btn-primary btn-block" id="trackLink" href="/status.html">Track application status</a>
-          <button type="button" class="btn btn-ghost" id="againBtn">Register another</button>
+          <button type="button" class="btn btn-primary btn-block" id="againBtn">Register another business</button>
+          <a class="btn btn-ghost" href="https://airvane.space/">Visit AirVane store</a>
         </div>
       </div>
       <div class="result bad" id="resultBad" hidden>
@@ -201,15 +198,13 @@
   <a href="https://airvane.space/" aria-label="AirVane home"><img src="/logo.png" alt="AirVane"></a>
   <nav class="f-links" aria-label="Business footer">
     <a href="/">Register</a>
-    <a href="/status.html">Status</a>
-    <a href="/admin.html">Admin</a>
-    <a href="https://airvane.space/">Main store</a>
+    <a href="https://airvane.space/">AirVane store</a>
   </nav>
-  <p>AirVane for Business — multi-vendor marketplace (preview)</p>
+  <p>AirVane for Business — seller registration</p>
   <p>© <span data-year>2026</span> AirVane. All rights reserved.</p>
 </footer>
 
-<script src="/business.js?v=3"></script>
+<script src="/business.js?v=4"></script>
 <script>
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -353,9 +348,7 @@
     submitBtn.disabled = true;
 
     AVB.BusinessAPI.submitRegistration(data).then(function (res) {
-      try { localStorage.setItem('airvane_biz_last_ref', res.ref); } catch (x) {}
       $('#refOut').textContent = res.ref;
-      $('#trackLink').href = '/status.html?ref=' + encodeURIComponent(res.ref);
       form.hidden = true;
       resultCard.hidden = false;
       resultOk.hidden = false;

@@ -86,27 +86,10 @@
   };
 
   /* ---------- formatting ---------- */
-  AVB.fmtDate = function (iso) {
-    try { return new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }); }
-    catch (e) { return ''; }
-  };
   AVB.escape = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
-  };
-  AVB.initials = function (name) {
-    var p = (name || '').trim().split(/\s+/).filter(Boolean);
-    if (!p.length) return '?';
-    return (p[0][0] + (p[1] ? p[1][0] : '')).toUpperCase();
-  };
-
-  /* ---------- admin token (per-session) ---------- */
-  var TOKEN_KEY = 'airvane_biz_admin_token';
-  AVB.admin = {
-    get: function () { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } },
-    set: function (t) { try { sessionStorage.setItem(TOKEN_KEY, t); } catch (e) {} },
-    clear: function () { try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
   };
 
   /* ---------- low-level request helper ---------- */
@@ -114,7 +97,6 @@
     opts = opts || {};
     var headers = { 'accept': 'application/json' };
     if (opts.body != null) headers['content-type'] = 'application/json';
-    if (opts.token) headers['x-admin-token'] = opts.token;
     return fetch(AVB.API_BASE + path, {
       method: opts.method || 'GET',
       headers: headers,
@@ -136,7 +118,7 @@
   }
 
   /* =====================================================================
-   * REAL API — same-origin Cloudflare Pages Functions.
+   * API — business registration (POST /api/business/register).
    * ===================================================================== */
   AVB.BusinessAPI = {
     submitRegistration: function (data) {
@@ -150,38 +132,6 @@
         if (r.status === 400 && r.data && r.data.error === 'captcha_failed') throw apiError('captcha', 'Bot check failed. Please reload and try again.');
         if (r.status === 503) throw apiError('not_configured', 'The service is not fully set up yet. Please try again later.');
         throw apiError('server', 'We could not submit your application. Please try again.');
-      });
-    },
-    getApplicationStatus: function (ref) {
-      if (!AVB.API_BASE) return Promise.reject(apiError('preview', 'Status tracking opens together with registration soon.'));
-      return api('/api/business/status?ref=' + encodeURIComponent(ref)).then(function (r) {
-        if (r.status === 200) return r.data;
-        if (r.status === 404) return null;
-        throw apiError('server', 'Could not load status. Please try again.');
-      });
-    },
-    listApplications: function (filters) {
-      if (!AVB.API_BASE) return Promise.reject(apiError('preview', 'The backend is not connected yet.'));
-      filters = filters || {};
-      var qs = [];
-      if (filters.search) qs.push('search=' + encodeURIComponent(filters.search));
-      if (filters.category) qs.push('category=' + encodeURIComponent(filters.category));
-      if (filters.status) qs.push('status=' + encodeURIComponent(filters.status));
-      var path = '/api/admin/applications' + (qs.length ? '?' + qs.join('&') : '');
-      return api(path, { token: AVB.admin.get() }).then(function (r) {
-        if (r.status === 200) return r.data;
-        if (r.status === 401) throw apiError('unauthorized', 'Invalid admin token.');
-        if (r.status === 503) throw apiError('not_configured', 'Admin access is not configured on the server.');
-        throw apiError('server', 'Could not load applications.');
-      });
-    },
-    decide: function (ref, status) {
-      if (!AVB.API_BASE) return Promise.reject(apiError('preview', 'The backend is not connected yet.'));
-      return api('/api/admin/decision', { method: 'POST', token: AVB.admin.get(), body: { ref: ref, status: status } }).then(function (r) {
-        if (r.status === 200) return r.data;
-        if (r.status === 401) throw apiError('unauthorized', 'Session expired. Please sign in again.');
-        if (r.status === 404) throw apiError('not_found', 'Application not found.');
-        throw apiError('server', 'Could not update the application.');
       });
     }
   };

@@ -1,0 +1,3 @@
+# Cloudflare Pages — clean URLs (served automatically, listed for clarity)
+/status.html   /status   301
+/admin.html    /admin    301

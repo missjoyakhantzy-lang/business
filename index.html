@@ -1,1 +1,401 @@
-hii
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Register your business | AirVane for Business</title>
+<meta name="description" content="Register your shop on AirVane and start selling to customers across India. Submit your business details for approval — a multi-vendor marketplace by AirVane.">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://business.airvane.space/">
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#FCFFFB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AirVane for Business">
+<meta property="og:title" content="Register your business | AirVane for Business">
+<meta property="og:description" content="Register your shop on AirVane and start selling to customers across India.">
+<meta property="og:url" content="https://business.airvane.space/">
+<meta property="og:image" content="https://business.airvane.space/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/business.css?v=2">
+</head>
+<body>
+
+<div class="demo-note">
+  <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+  <span>Your details are submitted securely and reviewed by the AirVane team.</span>
+</div>
+
+<header class="b-head">
+  <a class="b-brand" href="/" aria-label="AirVane for Business">
+    <img src="/logo.png" alt="AirVane">
+    <span class="tag">Business</span>
+  </a>
+  <nav class="b-nav" aria-label="Business sections">
+    <a href="/" class="on">Register</a>
+    <a href="/status">Status</a>
+    <a href="/admin">Admin</a>
+    <a href="https://airvane.space/" class="store">Store ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="b-hero wrap-sm">
+    <span class="eyebrow reveal">AirVane Seller Program</span>
+    <h1 class="reveal d1">Grow your shop with AirVane</h1>
+    <p class="reveal d2">Register your business, get approved by our team, and start selling to customers across India — all from one place.</p>
+    <div class="b-benefits reveal d3">
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Free to register</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Pan-India reach</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Simple approval</span>
+    </div>
+  </section>
+
+  <div class="wrap-sm">
+    <!-- Registration form -->
+    <form id="regForm" class="b-card pad-lg" novalidate>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+        <label>Company<input type="text" id="company" name="company" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <h2 class="sec-h">Business registration</h2>
+      <p class="sec-sub">Tell us about your shop. Our team reviews every application before it goes live. You will not be asked to upload products now.</p>
+
+      <div class="form-grid">
+        <div class="field full" data-f="shopName">
+          <label for="shopName">Shop / Business name <span class="req">*</span></label>
+          <input class="ctl" id="shopName" name="shopName" type="text" autocomplete="organization" placeholder="e.g. Rang Mahal Ethnics">
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="ownerName">
+          <label for="ownerName">Owner full name <span class="req">*</span></label>
+          <input class="ctl" id="ownerName" name="ownerName" type="text" autocomplete="name" placeholder="e.g. Priya Verma">
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="email">
+          <label for="email">Business email <span class="req">*</span></label>
+          <input class="ctl" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="shop@example.com">
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="mobile">
+          <label for="mobile">Mobile number <span class="req">*</span></label>
+          <div class="phone-wrap">
+            <span class="cc">+91</span>
+            <input class="ctl" id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number">
+          </div>
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="whatsapp">
+          <label for="whatsapp">WhatsApp number <span class="opt">(optional)</span></label>
+          <div class="phone-wrap">
+            <span class="cc">+91</span>
+            <input class="ctl" id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="If different from mobile">
+          </div>
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field full" data-f="address">
+          <label for="address">Complete shop address <span class="req">*</span></label>
+          <textarea class="ctl" id="address" name="address" autocomplete="street-address" placeholder="Shop no, street, area, landmark"></textarea>
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="city">
+          <label for="city">City <span class="req">*</span></label>
+          <input class="ctl" id="city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Purnia">
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="state">
+          <label for="state">State <span class="req">*</span></label>
+          <select class="ctl" id="state" name="state">
+            <option value="" selected disabled>Select state</option>
+          </select>
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="pin">
+          <label for="pin">PIN code <span class="req">*</span></label>
+          <input class="ctl" id="pin" name="pin" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="6-digit PIN">
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field" data-f="category">
+          <label for="category">Business category <span class="req">*</span></label>
+          <select class="ctl" id="category" name="category">
+            <option value="" selected disabled>Select category</option>
+          </select>
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field full" data-f="logo">
+          <label for="logoInput">Shop logo <span class="req">*</span></label>
+          <label class="logo-up" id="logoZone" for="logoInput">
+            <span class="logo-thumb" id="logoThumb">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </span>
+            <span class="up-t">
+              <b id="logoName">Upload your logo</b>
+              <span id="logoHint">PNG, JPG or WEBP · up to 2 MB</span>
+            </span>
+            <button type="button" class="up-clear" id="logoClear" aria-label="Remove logo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+
+        <div class="field full" data-f="description">
+          <label for="description">Short business description <span class="req">*</span></label>
+          <textarea class="ctl" id="description" name="description" maxlength="400" placeholder="What does your shop sell? Keep it short and clear."></textarea>
+          <div class="count"><span id="descCount">0</span>/400</div>
+          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+        </div>
+      </div>
+
+      <div id="tsMount" class="ts-mount" hidden></div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          Submit application
+        </button>
+        <button type="reset" class="btn btn-ghost" id="resetBtn">Clear</button>
+      </div>
+    </form>
+
+    <!-- Success / error result (shown after submit) -->
+    <div class="b-card pad-lg" id="resultCard" hidden>
+      <div class="result ok" id="resultOk" hidden>
+        <div class="r-ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h2>Application submitted</h2>
+        <p>Thanks! Your business application has been received and is now <b>pending approval</b>. Our team will review it shortly.</p>
+        <div class="ref-box">
+          <span>Reference ID</span>
+          <b id="refOut">AVB-DEMO-000000</b>
+        </div>
+        <div class="form-actions" style="margin-top:22px">
+          <a class="btn btn-primary btn-block" id="trackLink" href="/status">Track application status</a>
+          <button type="button" class="btn btn-ghost" id="againBtn">Register another</button>
+        </div>
+      </div>
+      <div class="result bad" id="resultBad" hidden>
+        <div class="r-ic"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></div>
+        <h2>Something went wrong</h2>
+        <p id="badMsg">We could not submit your application. Please try again.</p>
+        <div class="form-actions" style="margin-top:22px">
+          <button type="button" class="btn btn-primary btn-block" id="retryBtn">Back to form</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="b-foot">
+  <a href="https://airvane.space/" aria-label="AirVane home"><img src="/logo.png" alt="AirVane"></a>
+  <nav class="f-links" aria-label="Business footer">
+    <a href="/">Register</a>
+    <a href="/status">Status</a>
+    <a href="/admin">Admin</a>
+    <a href="https://airvane.space/">Main store</a>
+  </nav>
+  <p>AirVane for Business — multi-vendor marketplace (preview)</p>
+  <p>© <span data-year>2026</span> AirVane. All rights reserved.</p>
+</footer>
+
+<script src="/business.js?v=2"></script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  // populate selects
+  var stateSel = $('#state'), catSel = $('#category');
+  AVB.STATES.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; stateSel.appendChild(o); });
+  AVB.CATEGORIES.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; catSel.appendChild(o); });
+
+  // description counter
+  var desc = $('#description'), descCount = $('#descCount');
+  desc.addEventListener('input', function () { descCount.textContent = desc.value.length; });
+
+  // digits-only for phone + pin
+  ['mobile', 'whatsapp', 'pin'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () {
+      var max = parseInt(el.getAttribute('maxlength'), 10) || 10;
+      el.value = el.value.replace(/[^\d]/g, '').slice(0, max);
+    });
+  });
+
+  /* ---------- logo upload ---------- */
+  var logoData = null;
+  var zone = $('#logoZone'), input = $('#logoInput'), thumb = $('#logoThumb'),
+      nameEl = $('#logoName'), hintEl = $('#logoHint'), clearBtn = $('#logoClear');
+
+  function setLogoErr(msg) { setFieldErr('logo', msg); }
+
+  function loadFile(file) {
+    AVB.processLogo(file).then(function (res) {
+      logoData = res.dataUrl;
+      thumb.innerHTML = '<img src="' + res.dataUrl + '" alt="Logo preview">';
+      nameEl.textContent = res.name.length > 28 ? res.name.slice(0, 25) + '…' : res.name;
+      hintEl.textContent = (res.size / 1024).toFixed(0) + ' KB · looks good';
+      zone.classList.add('has');
+      clearFieldErr('logo');
+    }).catch(function (e) {
+      clearLogo();
+      setLogoErr(e.message || 'Could not use this image.');
+    });
+  }
+  function clearLogo() {
+    logoData = null; input.value = '';
+    thumb.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+    nameEl.textContent = 'Upload your logo';
+    hintEl.textContent = 'PNG, JPG or WEBP · up to 2 MB';
+    zone.classList.remove('has');
+  }
+  input.addEventListener('change', function () { if (input.files && input.files[0]) loadFile(input.files[0]); });
+  clearBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); clearLogo(); });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('drag'); });
+  });
+  zone.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  /* ---------- field errors ---------- */
+  function setFieldErr(f, msg) {
+    var wrap = $('[data-f="' + f + '"]');
+    if (!wrap) return;
+    wrap.classList.add('err');
+    var span = wrap.querySelector('.err-msg span');
+    if (span) span.textContent = msg;
+    var ctl = wrap.querySelector('.ctl');
+    if (ctl) ctl.setAttribute('aria-invalid', 'true');
+  }
+  function clearFieldErr(f) {
+    var wrap = $('[data-f="' + f + '"]');
+    if (!wrap) return;
+    wrap.classList.remove('err');
+    var ctl = wrap.querySelector('.ctl');
+    if (ctl) ctl.removeAttribute('aria-invalid');
+  }
+
+  // live-clear errors as the user edits
+  document.querySelectorAll('.ctl').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var w = el.closest('[data-f]'); if (w) clearFieldErr(w.getAttribute('data-f'));
+    });
+    el.addEventListener('change', function () {
+      var w = el.closest('[data-f]'); if (w) clearFieldErr(w.getAttribute('data-f'));
+    });
+  });
+
+  /* ---------- validation ---------- */
+  function validate() {
+    var v = AVB.valid, ok = true, firstBad = null;
+    function fail(f, msg) { setFieldErr(f, msg); if (!firstBad) firstBad = f; ok = false; }
+
+    var shopName = $('#shopName').value, ownerName = $('#ownerName').value, email = $('#email').value,
+        mobile = $('#mobile').value, whatsapp = $('#whatsapp').value, address = $('#address').value,
+        city = $('#city').value, state = $('#state').value, pin = $('#pin').value,
+        category = $('#category').value, description = desc.value;
+
+    if (!v.name(shopName)) fail('shopName', 'Please enter your shop name.');
+    if (!v.name(ownerName)) fail('ownerName', 'Please enter the owner name.');
+    if (!v.email(email)) fail('email', 'Enter a valid email address.');
+    if (!v.mobile(mobile)) fail('mobile', 'Enter a valid 10-digit Indian mobile number.');
+    if (whatsapp && !v.mobile(whatsapp)) fail('whatsapp', 'Enter a valid number or leave it blank.');
+    if (!v.required(address)) fail('address', 'Please enter the shop address.');
+    if (!v.required(city)) fail('city', 'Please enter the city.');
+    if (!v.required(state)) fail('state', 'Please select a state.');
+    if (!v.pin(pin)) fail('pin', 'Enter a valid 6-digit PIN code.');
+    if (!v.required(category)) fail('category', 'Please select a category.');
+    if (!logoData) fail('logo', 'Please upload your shop logo.');
+    if (!v.desc(description)) fail('description', 'Add a short description (at least 10 characters).');
+
+    if (firstBad) {
+      var w = $('[data-f="' + firstBad + '"]');
+      if (w) { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); var c = w.querySelector('.ctl'); if (c) try { c.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    return ok ? {
+      shopName: shopName.trim(), ownerName: ownerName.trim(), email: email.trim(),
+      mobile: AVB.normMobile(mobile), whatsapp: whatsapp ? AVB.normMobile(whatsapp) : '',
+      address: address.trim(), city: city.trim(), state: state, pin: pin.trim(),
+      category: category, description: description.trim(), logo: logoData
+    } : null;
+  }
+
+  /* ---------- submit ---------- */
+  var form = $('#regForm'), submitBtn = $('#submitBtn'), resultCard = $('#resultCard'),
+      resultOk = $('#resultOk'), resultBad = $('#resultBad');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = validate();
+    if (!data) return;
+    data.company = (document.getElementById('company') || {}).value || '';
+    submitBtn.classList.add('is-loading');
+    submitBtn.disabled = true;
+
+    AVB.BusinessAPI.submitRegistration(data).then(function (res) {
+      try { localStorage.setItem('airvane_biz_last_ref', res.ref); } catch (x) {}
+      $('#refOut').textContent = res.ref;
+      $('#trackLink').href = '/status?ref=' + encodeURIComponent(res.ref);
+      form.hidden = true;
+      resultCard.hidden = false;
+      resultOk.hidden = false;
+      resultBad.hidden = true;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function (err) {
+      if (err && err.code === 'validation' && err.fields) {
+        Object.keys(err.fields).forEach(function (f) { setFieldErr(f, err.fields[f]); });
+        var firstBad = Object.keys(err.fields)[0];
+        var w = firstBad && $('[data-f="' + firstBad + '"]');
+        if (w) w.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        AVB.toast('Please fix the highlighted fields.');
+        AVB._turnstileToken = '';
+        if (window.turnstile) { try { window.turnstile.reset(); } catch (x) {} }
+        return;
+      }
+      $('#badMsg').textContent = (err && err.message) || 'We could not submit your application. Please try again.';
+      form.hidden = true;
+      resultCard.hidden = false;
+      resultBad.hidden = false;
+      resultOk.hidden = true;
+    }).then(function () {
+      submitBtn.classList.remove('is-loading');
+      submitBtn.disabled = false;
+    });
+  });
+
+  AVB.initTurnstile('#tsMount');
+
+  // reset
+  form.addEventListener('reset', function () {
+    setTimeout(function () {
+      document.querySelectorAll('[data-f]').forEach(function (w) { clearFieldErr(w.getAttribute('data-f')); });
+      clearLogo(); descCount.textContent = '0';
+    }, 0);
+  });
+
+  $('#againBtn').addEventListener('click', function () {
+    form.reset(); form.hidden = false; resultCard.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('#retryBtn').addEventListener('click', function () {
+    form.hidden = false; resultCard.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

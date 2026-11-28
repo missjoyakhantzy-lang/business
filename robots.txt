@@ -1,0 +1,3 @@
+# business.airvane.space — seller portal & admin preview, not for indexing
+User-agent: *
+Disallow: /

@@ -19,7 +19,7 @@
 
 <div class="demo-note">
   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-  <span>Track your live application status with the reference ID from your email.</span>
+  <span id="noteText">Track your live application status with the reference ID from your email.</span>
 </div>
 
 <header class="b-head">
@@ -29,8 +29,8 @@
   </a>
   <nav class="b-nav" aria-label="Business sections">
     <a href="/">Register</a>
-    <a href="/status" class="on">Status</a>
-    <a href="/admin">Admin</a>
+    <a href="/status.html" class="on">Status</a>
+    <a href="/admin.html">Admin</a>
     <a href="https://airvane.space/" class="store">Store ↗</a>
   </nav>
 </header>
@@ -106,8 +106,8 @@
   <a href="https://airvane.space/" aria-label="AirVane home"><img src="/logo.png" alt="AirVane"></a>
   <nav class="f-links" aria-label="Business footer">
     <a href="/">Register</a>
-    <a href="/status">Status</a>
-    <a href="/admin">Admin</a>
+    <a href="/status.html">Status</a>
+    <a href="/admin.html">Admin</a>
     <a href="https://airvane.space/">Main store</a>
   </nav>
   <p>AirVane for Business — multi-vendor marketplace (preview)</p>
@@ -121,6 +121,11 @@
   var form = $('#lookupForm'), input = $('#refInput'),
       statusCard = $('#statusCard'), noneCard = $('#noneCard'),
       stepper = $('#stepper'), badge = $('#statusBadge');
+
+  if (!AVB.hasBackend()) {
+    var nt = document.getElementById('noteText');
+    if (nt) nt.textContent = 'Preview — status tracking opens together with registration soon.';
+  }
 
   function setFieldErr(msg) {
     var w = $('[data-f="ref"]'); w.classList.add('err');
@@ -180,11 +185,22 @@
     ref = (ref || '').trim().toUpperCase();
     if (!ref) { setFieldErr('Enter your reference ID.'); return; }
     input.value = ref;
-    // INTEGRATION POINT: BusinessAPI.getApplicationStatus -> GET /api/business/status?ref=
+    // Calls BusinessAPI.getApplicationStatus -> GET /api/business/status?ref=
     AVB.BusinessAPI.getApplicationStatus(ref).then(function (app) {
-      if (!app) { statusCard.hidden = true; noneCard.hidden = false; }
-      else show(app);
+      if (!app) {
+        statusCard.hidden = true;
+        setNone('No application found', 'We could not find an application with that reference ID. Check the ID, or submit a new registration.');
+      } else show(app);
+    }).catch(function (err) {
+      statusCard.hidden = true;
+      if (err && err.code === 'preview') setNone('Opening soon', err.message);
+      else setNone('Could not load status', (err && err.message) || 'Please try again in a moment.');
     });
+  }
+  function setNone(title, msg) {
+    noneCard.querySelector('h2').textContent = title;
+    noneCard.querySelector('p').textContent = msg;
+    noneCard.hidden = false;
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); lookup(input.value); });

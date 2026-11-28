@@ -10,8 +10,14 @@
   var AVB = (window.AVB = window.AVB || {});
 
   // Set this to your Cloudflare Turnstile site key to enable bot protection on
-  // the registration form (also set TURNSTILE_SECRET in the Pages environment).
+  // the registration form (also set TURNSTILE_SECRET in the backend environment).
   AVB.TURNSTILE_SITEKEY = '';
+
+  // Backend base URL. Empty = PREVIEW MODE (no live backend; the site runs but
+  // does not save). When the API worker is deployed, set this to its origin,
+  // e.g. 'https://biz-api.airvane.space'.
+  AVB.API_BASE = '';
+  AVB.hasBackend = function () { return !!AVB.API_BASE; };
 
   /* ---------- reference data (kept in sync with functions/_lib.js) ---------- */
   AVB.CATEGORIES = [
@@ -109,7 +115,7 @@
     var headers = { 'accept': 'application/json' };
     if (opts.body != null) headers['content-type'] = 'application/json';
     if (opts.token) headers['x-admin-token'] = opts.token;
-    return fetch(path, {
+    return fetch(AVB.API_BASE + path, {
       method: opts.method || 'GET',
       headers: headers,
       body: opts.body != null ? JSON.stringify(opts.body) : undefined,
@@ -134,6 +140,7 @@
    * ===================================================================== */
   AVB.BusinessAPI = {
     submitRegistration: function (data) {
+      if (!AVB.API_BASE) return Promise.reject(apiError('preview', 'Online registration is opening soon — your details were not submitted yet.'));
       var payload = Object.assign({ company: '' }, data); // company = honeypot
       if (AVB._turnstileToken) payload.turnstileToken = AVB._turnstileToken;
       return api('/api/business/register', { method: 'POST', body: payload }).then(function (r) {
@@ -146,6 +153,7 @@
       });
     },
     getApplicationStatus: function (ref) {
+      if (!AVB.API_BASE) return Promise.reject(apiError('preview', 'Status tracking opens together with registration soon.'));
       return api('/api/business/status?ref=' + encodeURIComponent(ref)).then(function (r) {
         if (r.status === 200) return r.data;
         if (r.status === 404) return null;
@@ -153,6 +161,7 @@
       });
     },
     listApplications: function (filters) {
+      if (!AVB.API_BASE) return Promise.reject(apiError('preview', 'The backend is not connected yet.'));
       filters = filters || {};
       var qs = [];
       if (filters.search) qs.push('search=' + encodeURIComponent(filters.search));
@@ -167,6 +176,7 @@
       });
     },
     decide: function (ref, status) {
+      if (!AVB.API_BASE) return Promise.reject(apiError('preview', 'The backend is not connected yet.'));
       return api('/api/admin/decision', { method: 'POST', token: AVB.admin.get(), body: { ref: ref, status: status } }).then(function (r) {
         if (r.status === 200) return r.data;
         if (r.status === 401) throw apiError('unauthorized', 'Session expired. Please sign in again.');

@@ -1,67 +1,55 @@
-# AirVane Business — deploy & connect the real backend
+# AirVane Business — deploy guide
 
-The business site (`business.airvane.space`) is a **Cloudflare Pages** project with
-**Pages Functions** (the API) and a **D1** database (storage). It is fully isolated
-from the main store / order / auth backend. No secrets live in the repo.
+The business site (`business.airvane.space`) is split in two:
 
-## 0. Turn off GitHub Pages for this repo
-This repo previously had a `CNAME` (GitHub Pages). GitHub Pages is static-only and
-cannot run the backend, so we use Cloudflare Pages instead. In GitHub:
-**Repo → Settings → Pages → Build and deployment → Source: None.** (The `CNAME`
-file has been removed so GitHub Pages no longer claims `business.airvane.space`.)
+1. **Frontend** (this repo) → **GitHub Pages**. Live now.
+2. **Backend API + database** → added later (GitHub Pages cannot run server code).
 
-## 1. Create the Pages project
-Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git** →
-pick the **`business`** repo.
+Until the backend is connected the site runs in **preview mode**: every page works
+and the form validates, but submissions are not saved yet (the UI says so clearly).
 
-Build settings:
-- **Framework preset:** None
-- **Build command:** *(empty)*
-- **Build output directory:** `/` *(repo root)*
-- **Root directory:** `/` *(leave default)*
+---
 
-Deploy once. You get a `*.pages.dev` URL.
+## Part 1 — Publish the frontend on GitHub Pages (now)
 
-## 2. Create the D1 database and bind it
-Dashboard → **Storage & Databases → D1 → Create database**, name it `airvane_business`.
+1. Push is already done. In GitHub: **this repo → Settings → Pages**.
+2. **Build and deployment → Source: Deploy from a branch.**
+3. **Branch: `main` / folder: `/ (root)` → Save.**
+4. **Custom domain:** `business.airvane.space` (the `CNAME` file already sets this).
+   Wait for the DNS check to go green, then tick **Enforce HTTPS**.
 
-Then bind it to the Pages project:
-**Your Pages project → Settings → Functions → D1 database bindings → Add binding**
-- **Variable name:** `DB`  ← must be exactly `DB`
-- **D1 database:** `airvane_business`
+That's it — `https://business.airvane.space` is live. `register`, `status` and
+`admin` pages all load. The backend code in `functions/` stays in the repo but is
+**not** published (see `_config.yml`).
 
-(The tables create themselves on first request — no migration needed. To pre-create
-them you may run `wrangler d1 execute airvane_business --remote --file business/schema.sql`.)
+---
 
-## 3. Set the admin secret
-Dashboard → **Pages project → Settings → Environment variables → Production**
-- **Variable name:** `ADMIN_TOKEN`
-- **Value:** a long random secret (e.g. run `openssl rand -base64 24`)
-- Mark it **Encrypt** (secret).
+## Part 2 — Connect the real backend (later)
 
-The admin panel (`/admin`) will ask for this token once and keep it for the session.
-If `ADMIN_TOKEN` is not set, all admin endpoints stay **locked** (fail-closed).
+GitHub Pages is static, so the API (register / status / admin + database) runs on a
+small **Cloudflare Worker + D1**, on its own subdomain (e.g. `biz-api.airvane.space`).
+The function code for it already lives in `functions/` and is ready.
 
-## 4. (Optional) Turnstile bot protection on the form
-1. Dashboard → **Turnstile → Add site** (domain `business.airvane.space`). Copy the
-   **Site key** and **Secret key**.
-2. Set Pages env var `TURNSTILE_SECRET` = the secret key (Encrypt).
-3. In `business/business.js` set `AVB.TURNSTILE_SITEKEY = '<your site key>';`
-4. Redeploy. The form then requires a Turnstile token and the server verifies it.
+When you want it live:
+1. Deploy the API worker (Cloudflare Worker + a D1 database bound as `DB`, and an
+   `ADMIN_TOKEN` secret). CORS is locked to `https://business.airvane.space`.
+2. In `business.js` set:
+   ```js
+   AVB.API_BASE = 'https://biz-api.airvane.space';
+   ```
+3. Commit + push. GitHub Pages redeploys and the site is fully live — the preview
+   notices disappear, the form saves, status tracking and the admin panel work.
 
-If you skip this, the form is still protected by server-side validation, a honeypot
-field and per-IP rate limiting (max 5 submissions/hour/IP).
+Say the word and this part gets wired up and tested end-to-end.
 
-## 5. Custom domain
-Pages project → **Custom domains → Set up a domain → `business.airvane.space`**.
-Cloudflare adds the DNS record automatically.
-
-## API (all same-origin, served by Pages Functions)
+## API contract (for the backend)
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
-| POST | `/api/business/register` | public | Submit an application → `{ ref, status }` |
+| POST | `/api/business/register` | public | Submit → `{ ref, status }` |
 | GET | `/api/business/status?ref=` | public | Public status (no PII) |
 | GET | `/api/admin/applications` | `X-Admin-Token` | List + counts |
-| POST | `/api/admin/decision` | `X-Admin-Token` | `{ ref, status }` → approve/reject/pending |
+| POST | `/api/admin/decision` | `X-Admin-Token` | `{ ref, status }` |
 
-The main `airvane.space` worker is untouched and deploys independently.
+Security already built in: server-side validation, honeypot, per-IP rate limit,
+optional Turnstile, constant-time admin-token check (fail-closed), crypto reference
+IDs. No secrets in the repo. `schema.sql` is the D1 table (also self-creating).

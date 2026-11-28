@@ -1,0 +1,10 @@
+# GitHub Pages — publish the static frontend only.
+# Backend code (functions/) and docs are kept in the repo but NOT served.
+include:
+  - _redirects
+exclude:
+  - functions
+  - schema.sql
+  - SETUP.md
+  - README.md
+  - .assetsignore

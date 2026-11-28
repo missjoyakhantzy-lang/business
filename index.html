@@ -25,7 +25,7 @@
 
 <div class="demo-note">
   <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-  <span>Your details are submitted securely and reviewed by the AirVane team.</span>
+  <span id="noteText">Your details are submitted securely and reviewed by the AirVane team.</span>
 </div>
 
 <header class="b-head">
@@ -35,8 +35,8 @@
   </a>
   <nav class="b-nav" aria-label="Business sections">
     <a href="/" class="on">Register</a>
-    <a href="/status">Status</a>
-    <a href="/admin">Admin</a>
+    <a href="/status.html">Status</a>
+    <a href="/admin.html">Admin</a>
     <a href="https://airvane.space/" class="store">Store ↗</a>
   </nav>
 </header>
@@ -181,7 +181,7 @@
           <b id="refOut">AVB-DEMO-000000</b>
         </div>
         <div class="form-actions" style="margin-top:22px">
-          <a class="btn btn-primary btn-block" id="trackLink" href="/status">Track application status</a>
+          <a class="btn btn-primary btn-block" id="trackLink" href="/status.html">Track application status</a>
           <button type="button" class="btn btn-ghost" id="againBtn">Register another</button>
         </div>
       </div>
@@ -201,8 +201,8 @@
   <a href="https://airvane.space/" aria-label="AirVane home"><img src="/logo.png" alt="AirVane"></a>
   <nav class="f-links" aria-label="Business footer">
     <a href="/">Register</a>
-    <a href="/status">Status</a>
-    <a href="/admin">Admin</a>
+    <a href="/status.html">Status</a>
+    <a href="/admin.html">Admin</a>
     <a href="https://airvane.space/">Main store</a>
   </nav>
   <p>AirVane for Business — multi-vendor marketplace (preview)</p>
@@ -213,6 +213,11 @@
 <script>
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  if (!AVB.hasBackend()) {
+    var nt = document.getElementById('noteText');
+    if (nt) nt.textContent = 'Preview — online registration opens soon. Feel free to explore the form.';
+  }
 
   // populate selects
   var stateSel = $('#state'), catSel = $('#category');
@@ -350,7 +355,7 @@
     AVB.BusinessAPI.submitRegistration(data).then(function (res) {
       try { localStorage.setItem('airvane_biz_last_ref', res.ref); } catch (x) {}
       $('#refOut').textContent = res.ref;
-      $('#trackLink').href = '/status?ref=' + encodeURIComponent(res.ref);
+      $('#trackLink').href = '/status.html?ref=' + encodeURIComponent(res.ref);
       form.hidden = true;
       resultCard.hidden = false;
       resultOk.hidden = false;
@@ -366,6 +371,13 @@
         AVB._turnstileToken = '';
         if (window.turnstile) { try { window.turnstile.reset(); } catch (x) {} }
         return;
+      }
+      if (err && err.code === 'preview') {
+        var ic = resultBad.querySelector('.r-ic');
+        ic.style.background = 'var(--pink-tint)';
+        ic.innerHTML = '<svg viewBox="0 0 24 24" style="stroke:var(--pink)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+        resultBad.querySelector('h2').textContent = 'Launching soon';
+        $('#retryBtn').textContent = 'Back to form';
       }
       $('#badMsg').textContent = (err && err.message) || 'We could not submit your application. Please try again.';
       form.hidden = true;

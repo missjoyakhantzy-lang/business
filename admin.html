@@ -19,7 +19,7 @@
 
 <div class="demo-note">
   <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-  <span>Admin area — actions here update live applicant status.</span>
+  <span id="noteText">Admin area — actions here update live applicant status.</span>
 </div>
 
 <header class="b-head">
@@ -29,8 +29,8 @@
   </a>
   <nav class="b-nav" aria-label="Business sections">
     <a href="/">Register</a>
-    <a href="/status">Status</a>
-    <a href="/admin" class="on">Admin</a>
+    <a href="/status.html">Status</a>
+    <a href="/admin.html" class="on">Admin</a>
     <button type="button" class="b-signout" id="signOut" hidden>Sign out</button>
   </nav>
 </header>
@@ -119,8 +119,8 @@
   <a href="https://airvane.space/" aria-label="AirVane home"><img src="/logo.png" alt="AirVane"></a>
   <nav class="f-links" aria-label="Business footer">
     <a href="/">Register</a>
-    <a href="/status">Status</a>
-    <a href="/admin">Admin</a>
+    <a href="/status.html">Status</a>
+    <a href="/admin.html">Admin</a>
     <a href="https://airvane.space/">Main store</a>
   </nav>
   <p>AirVane for Business — admin</p>
@@ -169,7 +169,8 @@
     var btn = $('#gateBtn'); btn.classList.add('is-loading'); btn.disabled = true;
     loadApps().then(function () { showPanel(); }).catch(function (err) {
       AVB.admin.clear();
-      if (err.code === 'not_configured') showGate('Admin is not configured on the server yet.');
+      if (err.code === 'preview') showGate('Backend is not connected yet — admin opens once the API is live.');
+      else if (err.code === 'not_configured') showGate('Admin is not configured on the server yet.');
       else showGate('Invalid admin token.');
     }).then(function () { btn.classList.remove('is-loading'); btn.disabled = false; });
   });
@@ -290,7 +291,12 @@
   statEl.addEventListener('change', reload);
 
   /* ---------- boot ---------- */
-  if (AVB.admin.get()) {
+  if (!AVB.hasBackend()) {
+    var nt = document.getElementById('noteText');
+    if (nt) nt.textContent = 'Preview — the admin panel opens once the backend API is connected.';
+  }
+
+  if (AVB.hasBackend() && AVB.admin.get()) {
     loadApps().then(showPanel).catch(function (err) {
       AVB.admin.clear();
       showGate(err.code === 'not_configured' ? 'Admin is not configured on the server yet.' : '');

@@ -15,7 +15,7 @@
 
   // Backend base URL (the AirVane API). Empty = PREVIEW MODE (no live backend).
   // Submissions post to AVB.API_BASE + '/api/business/register'.
-  AVB.API_BASE = 'https://api.airvane.space';
+  AVB.API_BASE = 'https://airvane.space';
   AVB.hasBackend = function () { return !!AVB.API_BASE; };
 
   /* ---------- reference data (kept in sync with functions/_lib.js) ---------- */
@@ -128,6 +128,7 @@
         var body = r.data || {};
         var ref = body.ref || (body.data && body.data.ref) || '';
         if (r.ok && ref) return { ref: ref, status: 'pending' };
+        if (r.status === 422 && body && body.fields) throw apiError('validation', 'Please fix the highlighted fields.', { fields: body.fields });
         if (r.status === 429) throw apiError('rate_limited', 'Too many submissions. Please try again in a while.');
         throw apiError('server', (body && body.message) || 'We could not submit your application. Please try again.');
       });

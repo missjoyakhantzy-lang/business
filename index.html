@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/business.css?v=4">
+<link rel="stylesheet" href="/business.css?v=6">
 </head>
 <body>
 
@@ -60,77 +60,67 @@
       <p class="sec-sub">Tell us about your shop. Our team reviews every application before it goes live. You will not be asked to upload products now.</p>
 
       <div class="form-grid">
-        <div class="field full" data-f="shopName">
+        <div class="grp fx full" data-f="shopName">
           <label for="shopName">Shop / Business name <span class="req">*</span></label>
-          <input class="ctl" id="shopName" name="shopName" type="text" autocomplete="organization" placeholder="e.g. Rang Mahal Ethnics">
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><input class="fld" id="shopName" name="shopName" type="text" autocomplete="organization" placeholder="e.g. Rang Mahal Ethnics"></div>
+          <span class="err">Please enter your shop name</span>
         </div>
 
-        <div class="field" data-f="ownerName">
+        <div class="grp fx" data-f="ownerName">
           <label for="ownerName">Owner full name <span class="req">*</span></label>
-          <input class="ctl" id="ownerName" name="ownerName" type="text" autocomplete="name" placeholder="e.g. Priya Verma">
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input class="fld" id="ownerName" name="ownerName" type="text" autocomplete="name" placeholder="e.g. Priya Verma"></div>
+          <span class="err">Please enter the owner name</span>
         </div>
 
-        <div class="field" data-f="email">
+        <div class="grp fx" data-f="email">
           <label for="email">Business email <span class="req">*</span></label>
-          <input class="ctl" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="shop@example.com">
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><input class="fld" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="shop@example.com"></div>
+          <span class="err">Enter a valid email address</span>
         </div>
 
-        <div class="field" data-f="mobile">
+        <div class="grp fx" data-f="mobile">
           <label for="mobile">Mobile number <span class="req">*</span></label>
-          <div class="phone-wrap">
-            <span class="cc">+91</span>
-            <input class="ctl" id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number">
-          </div>
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cc">+91</span><input class="fld" id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div>
+          <span class="err">Enter a valid 10-digit mobile number</span>
         </div>
 
-        <div class="field" data-f="whatsapp">
+        <div class="grp fx" data-f="whatsapp">
           <label for="whatsapp">WhatsApp number <span class="opt">(optional)</span></label>
-          <div class="phone-wrap">
-            <span class="cc">+91</span>
-            <input class="ctl" id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="If different from mobile">
-          </div>
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box"><svg class="ic" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg><span class="cc">+91</span><input class="fld" id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder="If different from mobile"></div>
+          <span class="err">Enter a valid number or leave it blank</span>
         </div>
 
-        <div class="field full" data-f="address">
+        <div class="grp fx full" data-f="address">
           <label for="address">Complete shop address <span class="req">*</span></label>
-          <textarea class="ctl" id="address" name="address" autocomplete="street-address" placeholder="Shop no, street, area, landmark"></textarea>
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box area"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .7-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-8h6v8"/></svg><textarea class="fld" id="address" name="address" autocomplete="street-address" placeholder="Shop no, street, area, landmark"></textarea></div>
+          <span class="err">Please enter the shop address</span>
         </div>
 
-        <div class="field" data-f="city">
+        <div class="grp fx" data-f="city">
           <label for="city">City <span class="req">*</span></label>
-          <input class="ctl" id="city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Purnia">
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/></svg><input class="fld" id="city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Purnia"></div>
+          <span class="err">Please enter the city</span>
         </div>
 
-        <div class="field" data-f="state">
+        <div class="grp fx" data-f="state">
           <label for="state">State <span class="req">*</span></label>
-          <select class="ctl" id="state" name="state">
-            <option value="" selected disabled>Select state</option>
-          </select>
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box sel"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></svg><select class="fld empty" id="state" name="state"><option value="" selected disabled>Select state</option></select><svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <span class="err">Please select a state</span>
         </div>
 
-        <div class="field" data-f="pin">
+        <div class="grp fx" data-f="pin">
           <label for="pin">PIN code <span class="req">*</span></label>
-          <input class="ctl" id="pin" name="pin" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="6-digit PIN">
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box"><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><input class="fld" id="pin" name="pin" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="6-digit PIN"></div>
+          <span class="err">Enter a valid 6-digit PIN code</span>
         </div>
 
-        <div class="field" data-f="category">
+        <div class="grp fx" data-f="category">
           <label for="category">Business category <span class="req">*</span></label>
-          <select class="ctl" id="category" name="category">
-            <option value="" selected disabled>Select category</option>
-          </select>
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <div class="fx-box sel"><svg class="ic" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></svg><select class="fld empty" id="category" name="category"><option value="" selected disabled>Select category</option></select><svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <span class="err">Please select a category</span>
         </div>
 
-        <div class="field full" data-f="logo">
+        <div class="grp fx full" data-f="logo">
           <label for="logoInput">Shop logo <span class="req">*</span></label>
           <label class="logo-up" id="logoZone" for="logoInput">
             <span class="logo-thumb" id="logoThumb">
@@ -145,14 +135,14 @@
             </button>
             <input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp">
           </label>
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <span class="err">Please upload your shop logo</span>
         </div>
 
-        <div class="field full" data-f="description">
+        <div class="grp fx full" data-f="description">
           <label for="description">Short business description <span class="req">*</span></label>
-          <textarea class="ctl" id="description" name="description" maxlength="400" placeholder="What does your shop sell? Keep it short and clear."></textarea>
+          <div class="fx-box area"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6H3M21 12H3M15 18H3"/></svg><textarea class="fld" id="description" name="description" maxlength="400" placeholder="What does your shop sell? Keep it short and clear."></textarea></div>
           <div class="count"><span id="descCount">0</span>/400</div>
-          <small class="err-msg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></small>
+          <span class="err">Add a short description (at least 10 characters)</span>
         </div>
       </div>
 
@@ -204,7 +194,7 @@
   <p>© <span data-year>2026</span> AirVane. All rights reserved.</p>
 </footer>
 
-<script src="/business.js?v=5"></script>
+<script src="/business.js?v=6"></script>
 <script>
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -272,26 +262,31 @@
     if (f) loadFile(f);
   });
 
+  // selects: show placeholder colour until a real value is picked
+  [stateSel, catSel].forEach(function (sel) {
+    sel.addEventListener('change', function () { sel.classList.toggle('empty', !sel.value); });
+  });
+
   /* ---------- field errors ---------- */
   function setFieldErr(f, msg) {
     var wrap = $('[data-f="' + f + '"]');
     if (!wrap) return;
-    wrap.classList.add('err');
-    var span = wrap.querySelector('.err-msg span');
-    if (span) span.textContent = msg;
-    var ctl = wrap.querySelector('.ctl');
+    wrap.classList.add('bad');
+    var span = wrap.querySelector('.err');
+    if (span && msg) span.textContent = msg;
+    var ctl = wrap.querySelector('.fld');
     if (ctl) ctl.setAttribute('aria-invalid', 'true');
   }
   function clearFieldErr(f) {
     var wrap = $('[data-f="' + f + '"]');
     if (!wrap) return;
-    wrap.classList.remove('err');
-    var ctl = wrap.querySelector('.ctl');
+    wrap.classList.remove('bad');
+    var ctl = wrap.querySelector('.fld');
     if (ctl) ctl.removeAttribute('aria-invalid');
   }
 
   // live-clear errors as the user edits
-  document.querySelectorAll('.ctl').forEach(function (el) {
+  document.querySelectorAll('.fld').forEach(function (el) {
     el.addEventListener('input', function () {
       var w = el.closest('[data-f]'); if (w) clearFieldErr(w.getAttribute('data-f'));
     });
@@ -339,13 +334,18 @@
   var form = $('#regForm'), submitBtn = $('#submitBtn'), resultCard = $('#resultCard'),
       resultOk = $('#resultOk'), resultBad = $('#resultBad');
 
+  var AVB_SPIN = '<svg class="av-spin" viewBox="0 0 800 800" aria-hidden="true"><circle cx="400" cy="400" r="200"/></svg>';
+  function setBusy(btn, on) {
+    if (on) { btn.dataset.html = btn.innerHTML; btn.classList.add('is-busy'); btn.disabled = true; btn.innerHTML = AVB_SPIN; }
+    else { btn.classList.remove('is-busy'); btn.disabled = false; if (btn.dataset.html != null) btn.innerHTML = btn.dataset.html; }
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = validate();
     if (!data) return;
     data.company = (document.getElementById('company') || {}).value || '';
-    submitBtn.classList.add('is-loading');
-    submitBtn.disabled = true;
+    setBusy(submitBtn, true);
 
     AVB.BusinessAPI.submitRegistration(data).then(function (res) {
       $('#refOut').textContent = res.ref;
@@ -378,8 +378,7 @@
       resultBad.hidden = false;
       resultOk.hidden = true;
     }).then(function () {
-      submitBtn.classList.remove('is-loading');
-      submitBtn.disabled = false;
+      setBusy(submitBtn, false);
     });
   });
 

@@ -13,10 +13,9 @@
   // the registration form (also set TURNSTILE_SECRET in the backend environment).
   AVB.TURNSTILE_SITEKEY = '';
 
-  // Backend base URL. Empty = PREVIEW MODE (no live backend; the site runs but
-  // does not save). When the API worker is deployed, set this to its origin,
-  // e.g. 'https://biz-api.airvane.space'.
-  AVB.API_BASE = '';
+  // Backend base URL (the AirVane API). Empty = PREVIEW MODE (no live backend).
+  // Submissions post to AVB.API_BASE + '/api/business/register'.
+  AVB.API_BASE = 'https://api.airvane.space';
   AVB.hasBackend = function () { return !!AVB.API_BASE; };
 
   /* ---------- reference data (kept in sync with functions/_lib.js) ---------- */
@@ -67,7 +66,7 @@
       var img = new Image();
       img.onload = function () {
         try {
-          var max = 220;
+          var max = 180;
           var scale = Math.min(1, max / Math.max(img.width, img.height));
           var cw = Math.max(1, Math.round(img.width * scale));
           var ch = Math.max(1, Math.round(img.height * scale));
@@ -77,7 +76,7 @@
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
           ctx.drawImage(img, 0, 0, cw, ch);
           URL.revokeObjectURL(url);
-          resolve({ dataUrl: cv.toDataURL('image/jpeg', 0.82), name: file.name, size: file.size });
+          resolve({ dataUrl: cv.toDataURL('image/jpeg', 0.72), name: file.name, size: file.size });
         } catch (e) { URL.revokeObjectURL(url); reject(e); }
       };
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Could not read the image.')); };
@@ -126,12 +125,11 @@
       var payload = Object.assign({ company: '' }, data); // company = honeypot
       if (AVB._turnstileToken) payload.turnstileToken = AVB._turnstileToken;
       return api('/api/business/register', { method: 'POST', body: payload }).then(function (r) {
-        if (r.status === 201 || r.status === 200) return r.data;
-        if (r.status === 422) throw apiError('validation', 'Please check the highlighted fields.', { fields: (r.data && r.data.fields) || {} });
-        if (r.status === 429) throw apiError('rate_limited', 'Too many submissions from your network. Please try again later.');
-        if (r.status === 400 && r.data && r.data.error === 'captcha_failed') throw apiError('captcha', 'Bot check failed. Please reload and try again.');
-        if (r.status === 503) throw apiError('not_configured', 'The service is not fully set up yet. Please try again later.');
-        throw apiError('server', 'We could not submit your application. Please try again.');
+        var body = r.data || {};
+        var ref = body.ref || (body.data && body.data.ref) || '';
+        if (r.ok && ref) return { ref: ref, status: 'pending' };
+        if (r.status === 429) throw apiError('rate_limited', 'Too many submissions. Please try again in a while.');
+        throw apiError('server', (body && body.message) || 'We could not submit your application. Please try again.');
       });
     }
   };
